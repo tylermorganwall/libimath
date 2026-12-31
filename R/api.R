@@ -15,13 +15,7 @@
 #' angles = c(0.0, pi/4, 0.0)
 #' imath_rotate_point(point, angles)
 imath_rotate_point = function(point, angles) {
-  rotated = .Call(
-    "imath_rotate_point",
-    point,
-    angles,
-    PACKAGE = "libimath"
-  )
-  return(rotated)
+  .Call(C_imath_rotate_point, point, angles)
 }
 
 
@@ -33,9 +27,6 @@ imath_rotate_point = function(point, angles) {
 #' # Print the Imath version provided in the static library
 #' print_imath_version()
 print_imath_version = function() {
-  .Call(
-    "C_print_imath_version",
-    PACKAGE = "libimath"
-  )
+  .Call(C_print_imath_version)
   return(invisible())
 }
