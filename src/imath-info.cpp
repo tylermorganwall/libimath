@@ -3,7 +3,8 @@
 #include <R.h>
 #include <Rinternals.h>
 #include <R_ext/Rdynload.h>
-#include <R_ext/Print.h> 
+#include <R_ext/Print.h>
+#include <R_ext/Visibility.h>
 
 #include <Imath/ImathConfig.h>
 #include <Imath/ImathMatrix.h>
@@ -24,7 +25,7 @@ SEXP C_print_imath_version(void) {
  * @param angles An R numeric vector with 3 elements (rotation angles in radians)
  * @return The rotated point as an R numeric vector
  */
-SEXP imath_rotate_point(SEXP point, SEXP angles) {
+SEXP C_imath_rotate_point(SEXP point, SEXP angles) {
     // Validate inputs
     if (TYPEOF(point) != REALSXP || LENGTH(point) != 3) {
         Rf_error("'point' must be a numeric vector of length 3");
@@ -77,14 +78,15 @@ SEXP imath_rotate_point(SEXP point, SEXP angles) {
 //=== registration ===========================================================
 
 static const R_CallMethodDef CallEntries[] = {
-    {"imath_rotate_point", (DL_FUNC) &imath_rotate_point, 2},
-    {"C_print_imath_version",   (DL_FUNC) &C_print_imath_version,   0},
+    {"C_imath_rotate_point", (DL_FUNC) &C_imath_rotate_point, 2},
+    {"C_print_imath_version", (DL_FUNC) &C_print_imath_version, 0},
     {NULL, NULL, 0}
 };
 
-void R_init_libimathwrapper(DllInfo *dll) {
+void attribute_visible R_init_libimath(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    R_forceSymbols(dll, TRUE);
 }
 
 }
